@@ -102,11 +102,12 @@ extension SeriesEpisodeSelector {
                     .fontWeight(.semibold)
                     .padding(.vertical, 10)
                     .padding(.horizontal, 20)
-                    .if(selection == season.id) { text in
-                        text
-                            .background(.white)
-                            .foregroundColor(.black)
+                    .background {
+                        if selection == season.id {
+                            Color.white
+                        }
                     }
+                    .foregroundColor(selection == season.id ? .black : nil)
             }
             .focused($focusedSeason, equals: season.id)
             .buttonStyle(.card)
